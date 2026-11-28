@@ -32,6 +32,7 @@ AREA_ESQUERDA, AREA_DIREITA = 46, LARGURA - 46
 CHAO_Y = 601
 LARGURA_JOGADOR, ALTURA_JOGADOR = 48, 64
 VELOCIDADE_JOGADOR = 430.0
+BOTAO_SAIR = pygame.Rect(372, 553, 200, 26)
 
 BRANCO = (235, 247, 248)
 CINZA = (153, 179, 194)
@@ -251,6 +252,9 @@ class Grafico:
         self.superficie.set_clip(self.area)
 
     # --- conversões lógico -> pixels reais ---
+    def para_logico(self, x, y):
+        return ((x - self.margem_x) / self.escala, (y - self.margem_y) / self.escala)
+
     def para_pixels(self, x, y):
         return (self.margem_x + round((x + self.tremor_x) * self.escala), self.margem_y + round((y + self.tremor_y) * self.escala))
 
@@ -500,6 +504,10 @@ class Jogo:
         if evento.type == pygame.QUIT:
             self.executando = False
             return
+        if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
+            if self.estado == "menu" and BOTAO_SAIR.collidepoint(self.desenho.para_logico(*evento.pos)):
+                self.executando = False
+            return
         if evento.type != pygame.KEYDOWN:
             return
 
@@ -519,6 +527,8 @@ class Jogo:
         if self.estado == "menu":
             if tecla in (pygame.K_RETURN, pygame.K_SPACE):
                 self.iniciar_campanha()
+            elif tecla in (pygame.K_ESCAPE, pygame.K_q):
+                self.executando = False
             return
 
         if self.estado == "intro":
@@ -822,6 +832,8 @@ class Jogo:
         self.desenhar_texto("M  ·  silenciar / ativar som", 605, 520, self.fonte_pequena, BRANCO)
         self.desenhar_texto(f"RECORDE  {self.recorde:06d}", 111, 559, self.fonte_pequena, DOURADO)
         self.desenhar_texto("R  ·  reiniciar durante uma partida", 605, 559, self.fonte_pequena, CINZA)
+        sobre = BOTAO_SAIR.collidepoint(self.desenho.para_logico(*pygame.mouse.get_pos()))
+        self.desenhar_texto("Q  ·  sair do jogo", 380, 559, self.fonte_pequena, VERMELHO if sobre else BRANCO)
         self.desenho.retangulo((5, 14, 29), (0, 594, LARGURA, 46))
         self.desenho.linha((34, 77, 95), (38, 594), (LARGURA - 38, 594), 2)
         self.desenhar_texto(self.status_audio() + "  ·  M para alternar", LARGURA / 2, 609, self.fonte_minuscula, CINZA, centro=True)

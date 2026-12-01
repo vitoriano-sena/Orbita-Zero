@@ -19,6 +19,10 @@ Jogo arcade 2D em *pixel art*, original, desenvolvido em **Python** com **pygame
 - [Uso de IA](#declaração-de-uso-de-ia)
 - [Grupo](#grupo)
 
+## Documentação
+ 
+📄 **[Documentação completa do projeto (PDF)](docs/Documentacao_Orbita_Zero.pdf)** — premissa, telas, regras, estrutura, explicação do código e roteiro de testes.
+
 ## História
 
 Após uma falha no reator, Lira fica presa na estação Íris-9. O protocolo autônomo **NEXO** lacra as saídas e sela a cápsula de fuga enquanto destroços caem pelos corredores. Em três setores sucessivos, ela precisa reunir células de combustível, cartões de acesso, cargas iônicas, bobinas de salto e sinalizadores para religar a cápsula e escapar.

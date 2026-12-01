@@ -2,23 +2,17 @@
 
 Jogo original 2D arcade em pixel art, feito em Python + pygame-ce para a A3 da UC **Usabilidade, desenvolvimento web, mobile e jogos**. A campanha tem três setores: recolha os componentes certos que caem, desvie dos destroços e ajude Lira a escapar da estação Íris-9.
 
-> **Antes de entregar:** substitua todos os campos `[PREENCHER]` pelos dados reais do grupo, confirme prazo/apresentação com o professor e faça um teste de instalação em outro computador.
 
 ## 1. Identificação
 
 - **Jogo:** Órbita Zero: Protocolo Íris
-- **Grupo:** [PREENCHER — nome do grupo]
 - **Disciplina:** Usabilidade, desenvolvimento web, mobile e jogos
 - **Professor:** Elzo Brito dos Santos Filho
-- **Integrantes (nome completo e RA):**
-  1. [PREENCHER — nome completo — RA]
-  2. [PREENCHER — nome completo — RA]
-  3. [PREENCHER — nome completo — RA]
-  4. [PREENCHER — nome completo — RA]
-  5. [PREENCHER — nome completo — RA]
-  6. [PREENCHER — nome completo — RA]
-- **Prazo de entrega:** [PREENCHER]
-- **Data e duração da apresentação:** [PREENCHER]
+- **Integrantes :**
+  1. Fernanda Victoria Andrade Sena - 826172521
+  2. Maria Eduarda Vitoriano Sena - 82326262
+  3. Pedro Henrique Lingeardi - 82526677
+
 
 ## 2. Descrição e premissa
 
@@ -105,14 +99,11 @@ Os comandos principais também aparecem nas telas do jogo.
 
 **Preencher com as contribuições reais de cada integrante; não entregar esta tabela com placeholders.** Tarefas sugeridas para registrar a divisão de trabalho:
 
-| Integrante (nome completo e RA) | Contribuição realizada |
+| Integrante | Contribuição realizada |
 |---|---|
-| [PREENCHER — Integrante 1] | [Ex.: regras, progressão e balanceamento] |
-| [PREENCHER — Integrante 2] | [Ex.: loop principal, estados e controles] |
-| [PREENCHER — Integrante 3] | [Ex.: sprites, paleta e feedback visual] |
-| [PREENCHER — Integrante 4] | [Ex.: efeitos, música e teste de áudio] |
-| [PREENCHER — Integrante 5] | [Ex.: documentação, testes e empacotamento] |
-| [PREENCHER — Integrante 6] | [Ex.: roteiro, apresentação e revisão de código] |
+| Fernanda Victoria Andrade Sena - 826172521| Desenvolvimento e ajustes no código; documentação técnica|
+| Maria Eduarda Vitoriano Sena - 82326262 | Desenvolvimento e ajustes no código; documentação técnica |
+| Pedro Henrique Lingeardi - 82526677 | Desenvolvimento e ajustes no código; documentação técnica;Readme |
 
 A divisão acima é apenas um modelo; atualize-a conforme o trabalho efetivamente feito. Todas as pessoas do grupo devem conseguir explicar a lógica do jogo.
 

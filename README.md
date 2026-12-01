@@ -6,6 +6,7 @@ Jogo arcade 2D em *pixel art*, original, desenvolvido em **Python** com **pygame
 
 ## Sumário
 
+- [Documentação](#documentação)
 - [História](#história)
 - [Capturas de tela](#capturas-de-tela)
 - [Como executar](#como-executar)

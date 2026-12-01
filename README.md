@@ -1,160 +1,230 @@
 # Órbita Zero: Protocolo Íris
 
-Jogo original 2D arcade em pixel art, feito em Python + pygame-ce para a A3 da UC **Usabilidade, desenvolvimento web, mobile e jogos**. A campanha tem três setores: recolha os componentes certos que caem, desvie dos destroços e ajude Lira a escapar da estação Íris-9.
+Jogo arcade 2D em *pixel art*, original, desenvolvido em **Python** com **pygame-ce**. Você controla Lira, mecânica de bordo presa na estação espacial Íris-9, e precisa **capturar componentes** que caem pelos corredores e **desviar dos destroços** para escapar em três setores de dificuldade crescente.
 
+> Projeto da Atividade A3 da disciplina *Usabilidade, desenvolvimento web, mobile e jogos* — Engenharia de Software, Universidade São Judas Tadeu.
 
-## 1. Identificação
+## Sumário
 
-- **Jogo:** Órbita Zero: Protocolo Íris
-- **Disciplina:** Usabilidade, desenvolvimento web, mobile e jogos
-- **Professor:** Elzo Brito dos Santos Filho
-- **Integrantes :**
-  1. Fernanda Victoria Andrade Sena - 826172521
-  2. Maria Eduarda Vitoriano Sena - 82326262
-  3. Pedro Henrique Lingeardi - 82526677
+- [História](#história)
+- [Capturas de tela](#capturas-de-tela)
+- [Como executar](#como-executar)
+- [Como jogar](#como-jogar)
+- [Setores e dificuldade](#setores-e-dificuldade)
+- [Telas do jogo](#telas-do-jogo)
+- [Assets](#assets)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Tecnologias](#tecnologias)
+- [Testes](#testes)
+- [Uso de IA](#declaração-de-uso-de-ia)
+- [Grupo](#grupo)
 
+## História
 
-## 2. Descrição e premissa
+Após uma falha no reator, Lira fica presa na estação Íris-9. O protocolo autônomo **NEXO** lacra as saídas e sela a cápsula de fuga enquanto destroços caem pelos corredores. Em três setores sucessivos, ela precisa reunir células de combustível, cartões de acesso, cargas iônicas, bobinas de salto e sinalizadores para religar a cápsula e escapar.
 
-Lira, mecânica de bordo, fica presa na estação Íris-9 depois de uma falha no reator. O protocolo autônomo NEXO lacra as saídas enquanto destroços caem pelos corredores. Em três setores, o jogador recolhe células, cartões e componentes de navegação, evitando sucata perigosa. Cada setor acrescenta objetivos e aumenta a velocidade e a frequência dos objetos. Ao reunir as peças e sobreviver, Lira consegue lançar a cápsula de fuga.
+A narrativa aparece dentro do próprio jogo: no menu, na introdução, nas transições entre setores e nas telas finais de vitória (*Fuga confirmada*) e derrota (*Sinal perdido*).
 
-## 3. Como rodar
+## Capturas de tela
+
+As imagens são geradas pelas próprias rotinas de desenho do jogo (veja [Testes](#testes)) e salvas em `docs/screenshots/`.
+
+| Menu | Partida | Vitória |
+|:---:|:---:|:---:|
+| ![Menu](docs/screenshots/01_menu.png) | ![Partida](docs/screenshots/02_partida.png) | ![Final](docs/screenshots/03_final.png) |
+
+## Como executar
 
 ### Pré-requisitos
 
-- Python **3.10 ou superior**
-- Dependência `pygame-ce`, instalada pelo `requirements.txt`
-- Windows, macOS ou Linux com ambiente gráfico e, para ouvir o jogo, dispositivo de áudio
+- Python 3 instalado;
+- sistema com ambiente gráfico compatível com a pygame-ce;
+- dispositivo de áudio (opcional: sem ele o jogo avisa no terminal e continua sem som).
 
-Os sprites e arquivos de áudio já estão incluídos; não é necessário gerar assets para jogar.
+Os sprites e sons já estão em `assets/`; não é preciso regenerá-los para jogar.
 
 ### Instalação e execução
 
-Abra um terminal na pasta do projeto e execute:
-
 ```bash
+# clonar o repositório
+git clone https://github.com/vitoriano-sena/Orbita-Zero.git
+cd Orbita-Zero
+
+# criar e ativar o ambiente virtual
 python -m venv .venv
-```
-
-Ative o ambiente virtual:
-
-```bash
 # Windows PowerShell
 .\.venv\Scripts\Activate.ps1
-
 # macOS / Linux
 source .venv/bin/activate
-```
 
-Instale a dependência e inicie:
-
-```bash
+# instalar a dependência e jogar
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-No Windows, se o comando `python` não estiver configurado, tente `py main.py`. Para testar em uma instalação limpa, repita a criação do ambiente virtual em outro computador.
+O jogo abre em **tela cheia**. Use `F11` ou `ALT + ENTER` para alternar para uma janela redimensionável de 960 × 640 px; a proporção 3:2 é mantida com barras pretas quando necessário.
 
-### Verificações opcionais
+### Comandos opcionais
 
-```bash
-python main.py --smoke-test  # verifica menu, introdução, partida, pausa e reinício
-python main.py --capture     # regenera as capturas usadas neste README
-python tools/generate_assets.py  # regenera sprites e sons próprios (biblioteca padrão do Python)
-```
+| Comando | O que faz |
+|---|---|
+| `python main.py --smoke-test` | Verifica as transições principais de estado, sem abrir janela |
+| `python main.py --capture` | Gera capturas de menu, partida e vitória em `docs/screenshots/` |
+| `python tools/generate_assets.py` | Regenera todos os sprites e arquivos de áudio |
 
-O recorde é salvo localmente em `save_data/recorde.json` quando o jogo consegue gravar nessa pasta.
+## Como jogar
 
-## 4. Controles
+### Controles
 
 | Tecla | Ação |
 |---|---|
-| Setas esquerda/direita ou **A / D** | Mover Lira horizontalmente |
-| **P** ou **ESC** durante a partida | Pausar; use P, ESC ou ENTER para retomar |
-| **M** | Alternar entre som ligado e silenciado |
-| **R** durante a partida, pausa ou tela final | Reiniciar a campanha desde o começo |
-| **ENTER** ou **ESPAÇO** no menu | Abrir a introdução |
-| **ENTER** ou **ESPAÇO** na introdução | Começar o primeiro setor |
-| **ENTER** ou **ESPAÇO** entre setores | Continuar para o próximo setor |
-| **ENTER** ou **ESPAÇO** no final | Voltar ao menu |
-| **BACKSPACE** na pausa | Voltar ao menu |
-| **ESC** na introdução ou entre setores | Voltar ao menu |
+| `←` `→` ou `A` `D` | Mover Lira (430 px/s) |
+| `P` ou `ESC` (na partida) | Pausar. `P`, `ESC`, `ENTER` ou `ESPAÇO` retomam |
+| `M` (qualquer tela) | Ligar / silenciar o som |
+| `R` (partida, pausa, vitória ou derrota) | Reiniciar a campanha |
+| `ENTER` ou `ESPAÇO` | Confirmar / avançar nas telas de menu, introdução, transição e finais |
+| `BACKSPACE` (pausa) | Voltar ao menu |
+| `ESC` (introdução ou transição) | Voltar ao menu |
+| `ESC` ou `Q` (menu) | Encerrar o jogo |
+| `F11` ou `ALT + ENTER` | Tela cheia / janela |
 
-Os comandos principais também aparecem nas telas do jogo.
+No menu, também é possível clicar em **"Q · sair do jogo"** com o mouse.
 
-## 5. Regras
+### Regras
 
-- A campanha tem **três setores**, cada um com dois contadores de objetivos apresentados no HUD. A fase termina quando os dois objetivos forem concluídos.
-- **Setor 1 — Anel de Reatores:** recolha 6 células de combustível e 2 cartões de acesso.
-- **Setor 2 — Porão de Carga:** recolha 7 células de combustível e 4 cargas iônicas.
-- **Setor 3 — Ponte de Navegação:** recolha 8 bobinas de salto e 4 sinalizadores.
-- **Destroços** são perigos: cada colisão tira uma vida. Há três vidas; após um impacto, Lira fica brevemente invulnerável para evitar dano repetido no mesmo instante.
-- Um **escudo de campo** aparece durante a fase e absorve um impacto. Ele é perdido quando bloqueia o destroço.
-- Deixar um item de objetivo cair não causa dano; é preciso capturar itens suficientes antes que o cronômetro do setor chegue a zero.
-- A derrota ocorre ao perder as três vidas ou ao acabar o tempo. A vitória ocorre ao concluir o terceiro setor.
-- Cada coleta concede pontos. Concluir um setor também concede bônus pelo tempo e pelas vidas restantes. O recorde é mantido entre partidas.
-- A dificuldade aumenta por setor: objetos caem mais rápido, aparecem em intervalos menores e os destroços ficam mais frequentes.
+- A campanha tem **3 setores**, cada um com **dois objetivos** exibidos no HUD. O setor termina quando ambos são cumpridos.
+- Cada setor tem seu **cronômetro**: se chegar a zero antes dos objetivos, a campanha termina em derrota.
+- **Destroços** tiram **1 vida** (você tem 3). Após o impacto, Lira fica invulnerável por 1,2 s.
+- Deixar um item de objetivo cair no chão **não** causa dano.
+- Um **escudo de campo** pode aparecer (primeira vez entre 7 e 10 s; depois a cada 15–20 s, se não houver escudo ativo). Ele absorve **um impacto** e concede 0,75 s de invulnerabilidade.
+- **Pontuação:** cada coleta rende pontos (tabela abaixo). Ao concluir um setor, há bônus de **8 pontos por segundo restante + 75 por vida restante**.
+- Pontuação e vidas passam de um setor para o outro; tempo, contadores e escudo são reiniciados.
+- O **recorde** é salvo localmente (`save_data/recorde.json`) e exibido no menu, na transição e na tela final.
 
-## 6. Divisão de tarefas
+## Setores e dificuldade
 
-**Preencher com as contribuições reais de cada integrante; não entregar esta tabela com placeholders.** Tarefas sugeridas para registrar a divisão de trabalho:
+| Setor | Objetivo 1 | Objetivo 2 | Tempo | Intervalo entre itens | Velocidade de queda | Chance de destroço |
+|---|---|---|:---:|:---:|:---:|:---:|
+| 1 — Anel de Reatores | 6 células (100 pts) | 2 cartões de acesso (160 pts) | 70 s | 0,72 s | 160–235 px/s | 28% |
+| 2 — Porão de Carga | 9 células (110 pts) | 6 cargas iônicas (170 pts) | 75 s | 0,58 s | 195–285 px/s | 50% |
+| 3 — Ponte de Navegação | 11 bobinas de salto (190 pts) | 6 sinalizadores (230 pts) | 80 s | 0,46 s | 245–365 px/s | 63% |
 
-| Integrante | Contribuição realizada |
-|---|---|
-| Fernanda Victoria Andrade Sena - 826172521| Desenvolvimento e ajustes no código; documentação técnica|
-| Maria Eduarda Vitoriano Sena - 82326262 | Desenvolvimento e ajustes no código; documentação técnica |
-| Pedro Henrique Lingeardi - 82526677 | Desenvolvimento e ajustes no código; documentação técnica;Readme |
+Cada setor usa uma paleta própria (turquesa, violeta e laranja) para sinalizar o avanço.
 
-A divisão acima é apenas um modelo; atualize-a conforme o trabalho efetivamente feito. Todas as pessoas do grupo devem conseguir explicar a lógica do jogo.
+**Desfechos:** a vitória ocorre ao concluir o setor 3. A derrota ocorre ao perder as três vidas ou ao esgotar o tempo de qualquer setor.
 
-## 7. Créditos de imagens e sons
+## Telas do jogo
 
-Não foram incorporados sprites, trilhas ou efeitos de terceiros.
+O jogo é controlado por sete estados (`self.estado`, classe `Jogo`):
 
-| Arquivos | Origem / autoria | Link e licença |
+| Estado | Tela | Ações principais |
 |---|---|---|
-| `assets/img/*.png` | Sprites pixel-art desenhados proceduralmente para este projeto pelo script `tools/generate_assets.py`; sem imagem externa | Não se aplica — criação própria com apoio de IA declarado na seção 9 |
-| `assets/audio/*.wav` | Efeitos sintetizados e trilhas geradas proceduralmente pelo mesmo script; sem gravações ou música externa | Não se aplica — criação própria com apoio de IA declarado na seção 9 |
-| Textos e elementos de interface | Criados para a história original de Íris-9 | Não se aplica — criação própria com apoio de IA declarado na seção 9 |
-| Fonte de interface | Fonte padrão carregada por `pygame.font.Font(None, tamanho)`; não há arquivo de fonte incluído | Fornecida pelo ambiente/biblioteca Pygame; nenhum arquivo de fonte de terceiro foi baixado para o projeto |
+| `menu` | Título, premissa, controles e recorde | `ENTER`/`ESPAÇO` inicia; `ESC`/`Q` sai |
+| `intro` | Transmissão de emergência | `ENTER`/`ESPAÇO` começa o setor 1; `ESC` volta ao menu |
+| `play` | Partida (HUD, itens, cronômetro) | Setas/`A` `D` movem; `P`/`ESC` pausam; `R` reinicia |
+| `pause` | Sobreposição de pausa | `P`/`ESC`/`ENTER`/`ESPAÇO` retomam; `BACKSPACE` menu; `R` reinicia |
+| `between` | Transição entre setores | `ENTER`/`ESPAÇO` avançam; `ESC` volta ao menu |
+| `win` | "Fuga confirmada" | `ENTER`/`ESPAÇO` menu; `R` reinicia |
+| `lose` | "Sinal perdido" | `ENTER`/`ESPAÇO` menu; `R` reinicia |
 
-As referências do PDF da proposta (POU, RollerCoin, Star Wars e Assassin's Creed) foram tratadas somente como inspiração geral de gênero/estética; o jogo não usa personagens, nomes, sprites, música ou outros assets desses produtos.
+O HUD mostra setor, contadores e barras dos dois objetivos, vidas (três corações), escudo ou estado do áudio, pontuação (seis dígitos) e tempo restante (`mm:ss`).
 
-## 8. Tecnologia
+## Assets
 
-- **Linguagem:** Python 3.10+
-- **Biblioteca:** pygame-ce (API importada como `pygame`)
-- **Justificativa:** pygame-ce é a tecnologia sugerida no enunciado e permite aplicar o laço principal, entrada, atualização, desenho, colisões, áudio e estados vistos nas aulas.
-- **Estrutura:** `main.py` contém a lógica do jogo; `assets/img/` e `assets/audio/` separam os recursos; `tools/` contém o gerador reprodutível desses recursos.
+Todos os recursos gráficos e sonoros são **originais do projeto**, gerados proceduralmente por `tools/generate_assets.py`. Nenhum sprite, trilha ou efeito de terceiros foi incorporado.
 
-## 9. Uso de IA
+- **Sprites** (`assets/img/`, PNG): `player_0`, `player_1`, `fuel_cell`, `keycard`, `ion_charge`, `jump_coil`, `beacon`, `scrap`, `shield`.
+- **Áudio** (`assets/audio/`, WAV mono, 16 bits, 22.050 Hz): trilhas `menu_theme` e `game_theme` (em *loop*, volume 25%) e efeitos `pickup`, `damage`, `power`, `sector_clear`, `victory` e `defeat`.
 
-**Declaração de uso:** foi utilizado o **assistente de IA da Arena.ai (Agent Mode)** para apoiar a concepção do jogo, elaborar uma primeira versão da lógica e da estrutura do código, gerar o script dos sprites/sons procedurais e redigir a documentação. Arquivos com conteúdo elaborado com apoio de IA: `main.py`, `tools/generate_assets.py`, `assets/img/*`, `assets/audio/*`, `README.md` e `docs/ANALISE_PROPOSTA.md`. O grupo deve revisar, testar, adaptar e saber explicar esses arquivos antes da apresentação; registre aqui eventuais alterações e revisões feitas pelo grupo: **[PREENCHER]**.
+O desenho é refeito diretamente na resolução da janela (sem ampliar imagem pronta), o que mantém a nitidez em qualquer tela.
 
-## 10. Capturas de tela
+## Estrutura do projeto
 
-As imagens abaixo são capturas geradas a partir das próprias rotinas de desenho do jogo (`python main.py --capture`).
+```
+Orbita-Zero/
+├── .gitattributes
+├── .gitignore               # ignora ambientes virtuais, save_data/ e *.zip
+├── README.md
+├── main.py                  # lógica completa do jogo
+├── requirements.txt         # pygame-ce>=2.5.2,<3.0
+├── assets/
+│   ├── img/                 # 9 sprites PNG (personagem, itens, perigo)
+│   └── audio/               # 8 arquivos WAV (2 trilhas e 6 efeitos)
+├── tools/
+│   └── generate_assets.py   # gerador procedural de sprites e sons
+├── save_data/               # criada em execução: recorde.json
+└── docs/
+    └── screenshots/         # criada por --capture
+```
 
-### Menu e premissa
+`save_data/` e `docs/screenshots/` são criadas automaticamente, não fazem parte do repositório.
 
-![Menu de Órbita Zero](docs/screenshots/01_menu.png)
+### Organização do `main.py`
 
-### Partida, HUD e itens
+| Elemento | Responsabilidade |
+|---|---|
+| Constantes, `SETORES`, `META_ITENS`, `PALETAS` | Dimensões (960 × 640, 60 FPS), cores, setores, itens e paletas |
+| `ItemCaindo`, `Particula`, `TextoFlutuante` | Classes de dados: itens em queda, partículas e textos de feedback |
+| `GerenciadorAudio` | Músicas, efeitos, volumes, tecla `M`; o jogo segue sem som se o áudio falhar |
+| `Grafico` | Desenho em coordenadas lógicas convertidas para a resolução real da janela |
+| `Jogo` | Estados, eventos, atualização, regras, telas e laço principal (`executar`) |
+| `capturar_telas`, `teste_rapido`, `principal` | `--capture`, `--smoke-test` e ponto de entrada |
 
-![Partida de Órbita Zero](docs/screenshots/02_partida.png)
+O laço principal segue o padrão **entrada → atualização → desenho**, a 60 quadros por segundo, com o intervalo entre quadros limitado a 0,05 s.
 
-### Tela de vitória
+## Tecnologias
 
-![Final de Órbita Zero](docs/screenshots/03_final.png)
+- **Python 3**
+- **pygame-ce** `>=2.5.2,<3.0` — janela, entrada, desenho, colisões por retângulos, áudio e relógio
+- **Biblioteca padrão:** `argparse`, `json`, `os`, `random`, `sys`, `dataclasses`, `pathlib` (jogo); `math`, `struct`, `wave`, `zlib`, `pathlib` (gerador de assets)
+- **Persistência:** recorde em JSON local
+- **Fonte:** padrão do Pygame (`pygame.font.Font(None, tamanho)`), sem arquivo externo
 
-## Como o projeto responde à rubrica
+Não há dependência de internet nem de bibliotecas de terceiros além da pygame-ce.
 
-- **Gráfico:** pixel art original, paleta por setor, HUD de objetivos, animação de dois quadros, partículas, piscar ao receber dano e feedback de coleta/impacto.
-- **Jogabilidade:** menu, introdução, três setores, contadores e cronômetro, vitória/derrota, vidas, progressão de dificuldade, pausa, reinício e recorde local.
-- **Som:** trilhas distintas para menu/partida, efeitos de coleta, dano, escudo, mudança de setor, vitória e derrota; tecla M silencia ou reativa.
-- **Documentação:** instalação, controles, regras, tarefas (a completar pelo grupo), créditos, tecnologia, declaração de IA e três capturas.
-- **História:** premissa no menu e na introdução, conflito com NEXO, progressão narrativa entre setores e desfechos de vitória/derrota dentro do jogo.
+## Testes
 
-## Verificação feita e pendências
+**Automatizados** (sem janela e sem dispositivo de áudio):
 
-No ambiente de construção, foram executados `python -m py_compile main.py tools/generate_assets.py`, `python main.py --smoke-test` e `python main.py --capture`. **Ainda é necessário** instalar e testar em outro computador, preencher os dados reais do grupo e ensaiar a explicação do código e o jogo ao vivo.
+```bash
+python main.py --smoke-test
+```
+
+Percorre menu → introdução → partida → pausa → retomada → reinício e imprime `Smoke test OK: menu, introdução, partida, pausa e reinício.`
+
+**Manuais** — roteiro resumido:
+
+| Ação | Resultado esperado |
+|---|---|
+| Executar `python main.py` | Abre em tela cheia, no menu, com trilha e recorde |
+| `ENTER` no menu e na introdução | Inicia o setor 1 com 70 s e três vidas |
+| Capturar item de objetivo | Contador e pontuação sobem, aparece "+pontos" e toca o som de coleta |
+| Colidir com destroço sem escudo | Perde 1 vida, tela treme, Lira pisca por 1,2 s |
+| Pegar o escudo e colidir | "IMPACTO BLOQUEADO"; nenhuma vida perdida |
+| `P`/`ESC` na partida | Pausa; ao retomar continua do mesmo ponto |
+| Concluir o setor 1 | "SETOR CONCLUÍDO" com bônus; `ENTER` inicia o setor 2 |
+| Tempo zerado / 3 vidas perdidas | "SINAL PERDIDO" com o texto do motivo |
+| Concluir os 3 setores | "FUGA CONFIRMADA" |
+| `R` / `M` / `F11` | Reinicia a campanha / alterna o som / alterna tela cheia |
+| Superar o recorde e reabrir o jogo | Novo recorde exibido no menu |
+
+## Declaração de uso de IA
+
+Foi utilizado o assistente de inteligência artificial Claude como apoio à concepção do projeto, à estrutura inicial do código, ao script de geração de recursos gráficos e sonoros. O conteúdo produzido com esse auxílio foi revisado e validado pelos integrantes do grupo, que permanecem responsáveis pelo resultado final. Nenhum recurso de terceiros foi incorporado aos assets.
+
+## Grupo
+
+**Universidade São Judas Tadeu** — Engenharia de Software
+**Disciplina:** Usabilidade, desenvolvimento web, mobile e jogos
+**Professores orientadores:** Elzo Brito dos Santos Filho e Fabio Tadeu Doro
+
+| Integrante | RA | Contribuição |
+|---|---|---|
+| Fernanda Victoria Andrade Sena | 826172521 | Desenvolvimento e ajustes no código; documentação técnica |
+| Maria Eduarda Vitoriano Sena | 82326262 | Desenvolvimento e ajustes no código; documentação técnica |
+| Pedro Henrique Lingeardi | 82526677 | Desenvolvimento e ajustes no código; README |
+
+## Referências
+
+- ÓRBITA ZERO: Protocolo Íris. Código-fonte do jogo. 2026. <https://github.com/vitoriano-sena/Orbita-Zero>
+- PYGAME COMMUNITY EDITION. *pygame-ce*. <https://github.com/pygame-community/pygame-ce>
